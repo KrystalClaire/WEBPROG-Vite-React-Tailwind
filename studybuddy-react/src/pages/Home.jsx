@@ -31,7 +31,7 @@ export default function Home({ user, people, friendIds, onAddFriend, onOpenPerso
         <h1 className="sr-only">Study Buddy home</h1>
 
         {/* Quick-access strip */}
-        <section aria-label="Quick access" className="mb-10 flex gap-6 overflow-x-auto pb-3 sm:gap-9">
+        <section aria-label="Quick access" className="mb-8 flex gap-6 overflow-x-auto px-2 pb-3 pt-4 sm:gap-9">
           <PersonBubble photo={user.photo} label="Me" onClick={onOpenProfile} />
           {friends.map((friend) => (
             <PersonBubble
