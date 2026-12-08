@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+/* Class-based dark mode: <html class="dark"> */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------- Fonts (same files as the USERDES prototype) ---------- */
+@font-face { font-family: 'Caveat'; font-style: normal; font-weight: 500; font-display: swap; src: url('./assets/fonts/font-0.woff') format('truetype'); }
+@font-face { font-family: 'Caveat'; font-style: normal; font-weight: 600; font-display: swap; src: url('./assets/fonts/font-1.woff') format('truetype'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 400; font-display: swap; src: url('./assets/fonts/font-2.woff') format('truetype'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 500; font-display: swap; src: url('./assets/fonts/font-3.woff') format('truetype'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 600; font-display: swap; src: url('./assets/fonts/font-4.woff') format('truetype'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 700; font-display: swap; src: url('./assets/fonts/font-5.woff') format('truetype'); }
+@font-face { font-family: 'Playfair Display'; font-style: normal; font-weight: 500; font-display: swap; src: url('./assets/fonts/font-6.woff') format('truetype'); }
+@font-face { font-family: 'Playfair Display'; font-style: normal; font-weight: 600; font-display: swap; src: url('./assets/fonts/font-7.woff') format('truetype'); }
+@font-face { font-family: 'Playfair Display'; font-style: normal; font-weight: 700; font-display: swap; src: url('./assets/fonts/font-8.woff') format('truetype'); }
+
+/* ---------- Design tokens (from the USERDES styles.css) ---------- */
+/* Surface/text tokens switch between light and dark; brand colors stay fixed. */
+:root {
+  --ink: #1f2a44;
+  --page: #ffffff;
+  --warm: #fcf8ee;
+  --soft: #fdfbff;
+  --card: #ffffff;
+  --field: #ffffff;
+  --line: #3b2f72;
+  --tint: #f0edff;
+  --muted: #626777;
+  color-scheme: light;
+}
+
+.dark {
+  --ink: #e9e6f7;
+  --page: #14111f;
+  --warm: #1b1729;
+  --soft: #181426;
+  --card: #1e1a30;
+  --field: #1e1a30;
+  --line: #8b7bd8;
+  --tint: #2a2445;
+  --muted: #a9a6bd;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-page: var(--page);
+  --color-warm: var(--warm);
+  --color-soft: var(--soft);
+  --color-card: var(--card);
+  --color-field: var(--field);
+  --color-line: var(--line);
+  --color-tint: var(--tint);
+  --color-muted: var(--muted);
+
+  --color-primary: #3b2f72;
+  --color-accent: #6b5b95;
+  --color-lavender: #a492f4;
+  --color-active: #2dba20;
+  --color-offline: #808080;
+
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-ui: "Inter", Arial, sans-serif;
+  --font-script: "Caveat", cursive;
+}
+
+html { min-width: 320px; }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--page);
+  font-family: "Inter", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+button { cursor: pointer; }
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid rgba(152, 132, 241, 0.55);
+  outline-offset: 3px;
+}
